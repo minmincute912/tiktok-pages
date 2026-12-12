@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mã đăng nhập TikTok</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Mã đăng nhập TikTok</h1>
+<p id="msg"></p>
+<pre id="url" hidden></pre>
+<button id="copy" hidden>Sao chép toàn bộ URL</button>
+<p>Dán URL này vào terminal đang chờ lệnh <code>tiktok-login</code>. Không gửi cho ai khác: mã này cho phép kết nối tài khoản TikTok của bạn.</p>
+<script>
+// Trang này chỉ hiện lại URL trên trình duyệt của bạn, không gửi gì đi đâu.
+const p = new URLSearchParams(location.search);
+const msg = document.getElementById("msg");
+const box = document.getElementById("url");
+if (p.get("error")) {
+  msg.textContent = "TikTok báo lỗi: " + p.get("error") + (p.get("error_description") ? " - " + p.get("error_description") : "");
+} else if (p.get("code")) {
+  msg.textContent = "Đăng nhập thành công. Sao chép URL bên dưới:";
+  box.textContent = location.href;
+  box.hidden = false;
+  const b = document.getElementById("copy");
+  b.hidden = false;
+  b.onclick = () => navigator.clipboard.writeText(location.href).then(() => (b.textContent = "Đã sao chép"));
+} else {
+  msg.textContent = "Chưa có mã. Hãy bắt đầu từ lệnh tiktok-login trong terminal.";
+}
+</script>
+</body>
+</html>
